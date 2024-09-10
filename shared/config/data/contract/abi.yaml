@@ -1,0 +1,49 @@
+contract:
+  abi:
+    content: &contentAbi
+      - >-
+        struct ContentItemShow {
+          address newsOwnerAddress;
+          address contractAddress;
+          uint id;
+          uint createdTimestamp;
+          uint lastEditTimestamp;
+          address[] likesAddresses;
+          address[] dislikesAddresses;
+          uint likeSumNative;
+          address[] tokensAddresses;
+          uint[] tokensSumms;
+          address recipientAddress;
+          string data;
+        }
+      - function getAllContent(uint offset, uint limit) public view returns (ContentItemShow[])
+    comments:
+      - >-
+        struct CommentItem {
+          address commentCreator;
+          string contractName;
+          address contractAddress;
+          uint nftId;
+          uint createdTimestamp;
+          uint lastEditTimestamp;
+          uint id;
+          string message;
+          address[] likeUsers;
+          address[] disLikeUsers;
+          uint replyForId;
+        }
+      - >-
+        function getCommentsData(
+          string memory _contractName,
+          address _contractAddress,
+          uint _nftId
+        ) public view returns (CommentItem[] memory)
+    categories: *contentAbi
+    groupChats: []
+    gov:
+      - function actualContract() external view returns (address)
+    like:
+      - struct ContentLikeSumData {uint nativeSum; address[] tokensAddresses; uint[] tokensSums;}
+      - function getContentLikeSumData() view returns (ContentLikeSumData)
+      - function likeContentItem(address _contractAddress, uint _nftId)
+      - function dislikeContentItem(address _contractAddress, uint _nftId, address tokenAddress)
